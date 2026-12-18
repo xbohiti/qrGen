@@ -17,11 +17,10 @@ first time: choose **More info → Run anyway**.
 
 ## Updates
 
-Installed copies update themselves: the app checks the Releases page when it
-starts, downloads a newer version in the background, and offers to restart
-when it's ready. You can also come back to the
-[Releases page](https://github.com/xbohiti/qrGen/releases) and install the
-latest version manually whenever you prefer.
+Installed copies update themselves: the app checks for a newer version when it
+starts, downloads it in the background, and offers to restart when it's ready.
+You can also come back to the [Releases page](https://github.com/xbohiti/qrGen/releases)
+and install the latest version manually whenever you prefer.
 
 ## Features
 
@@ -37,36 +36,10 @@ telemetry, and no account. The only network request the app ever makes is the
 update check against GitHub Releases (which sends no personal data); you can
 also use the app fully offline and simply ignore updates.
 
-## Development
+## Something not working?
 
-```powershell
-npm install
-npm start          # run the app
-npm run smoke      # end-to-end self-test
-npm run dist       # build the Windows installer into dist/
-```
-
-Built with Electron, `qrcode`, `electron-updater` and `electron-builder`.
-
-## Releasing a new version
-
-1. Bump the version in `package.json` (for example `1.1.0` → `1.1.1`)
-2. Commit, then tag and push:
-
-   ```powershell
-   git tag v1.1.1
-   git push origin main --tags
-   ```
-
-3. The [Release workflow](.github/workflows/release.yml) builds the installer on
-   GitHub and uploads it (plus the update metadata) as a **draft release**.
-4. Review the draft on the Releases page and hit **Publish release**.
-
-Everyone on an older version gets the update automatically the next time they
-open the app.
-
-You can also build and publish from your machine with
-`$env:GH_TOKEN='<token>'; npm run release`.
+Open an issue on the [repository](https://github.com/xbohiti/qrGen/issues) and
+I'll take a look.
 
 ## License
 

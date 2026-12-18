@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+    <title>Simple qrGen</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30">
+            <rect x="2" y="2" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.6" />
+            <rect x="6" y="6" width="3" height="3" rx="0.6" fill="currentColor" />
+            <rect x="19" y="2" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.6" />
+            <rect x="23" y="6" width="3" height="3" rx="0.6" fill="currentColor" />
+            <rect x="2" y="19" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.6" />
+            <rect x="6" y="23" width="3" height="3" rx="0.6" fill="currentColor" />
+            <rect x="19" y="19" width="4" height="4" rx="0.8" fill="currentColor" />
+            <rect x="26" y="19" width="4" height="4" rx="0.8" fill="currentColor" />
+            <rect x="19" y="26" width="4" height="4" rx="0.8" fill="currentColor" />
+            <rect x="26" y="26" width="4" height="4" rx="0.8" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Simple <span>qrGen</span></h1>
+          <p class="byline">by RMU Nexus</p>
+        </div>
+      </header>
+
+      <p class="tagline">No tracking or data harvesting, just generate your codes and go!</p>
+
+      <section class="card">
+        <label class="field-label" for="qr-input">Your link</label>
+        <input
+          id="qr-input"
+          type="text"
+          placeholder="https://example.com"
+          spellcheck="false"
+          autocomplete="off"
+          autofocus
+        />
+
+        <button id="generate-btn" class="btn btn-primary" type="button">Generate QR code</button>
+
+        <div class="preview">
+          <div class="preview-placeholder" id="qr-placeholder">
+            <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true">
+              <path
+                d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm12 0h3v3h-3v-3Zm-4 0h3v3h-3v-3Zm4 4h3v3h-3v-3Zm-4 0h3v3h-3v-3Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Your QR code will appear here</span>
+          </div>
+          <img id="qr-image" alt="Generated QR code" hidden />
+        </div>
+
+        <div class="save-row">
+          <button id="save-btn" class="btn btn-secondary" type="button" disabled>
+            Save to Desktop
+          </button>
+          <button id="save-as-btn" class="btn btn-ghost" type="button" disabled>
+            Save as&hellip;
+          </button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer">
+        <span>Made by RMU Nexus &middot; Private by design</span>
+        <button
+          id="hub-btn"
+          class="hub-link"
+          type="button"
+          title="Open rmunexus.xyz in your browser"
+        >
+          RMU Nexus Hub &nearr;
+        </button>
+      </footer>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

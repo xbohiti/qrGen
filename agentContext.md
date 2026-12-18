@@ -1,0 +1,2 @@
+This is a brand new project for a very simple program, just a basic QR code generator, nothing else. Put in a link, generate a code, save it to desktop optional. It will be the Simple qrGen by RMU Nexus. "no tracking or data harvesting, just generate your codes and go!"
+ge
